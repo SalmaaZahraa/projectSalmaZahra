@@ -1,0 +1,420 @@
+/* ==========================================================================
+   1. CYBER LUXURY TOKENS & DESIGN SYSTEM
+   ========================================================================== */
+:root {
+  /* Dark Mode: Cosmic Obsidian & Liquid Neon */
+  --bg: #030508;
+  --surface: #090d16;
+  --surface-hover: #0e1524;
+  --text: #f8fafc;
+  --text-dim: #64748b;
+  
+  /* High-Definition Neon Gradients */
+  --neon-cyan: #00f2fe;
+  --neon-purple: #4facfe;
+  --neon-pink: #ff007f;
+  
+  /* Interactive Borders & Glows */
+  --border: rgba(255, 255, 255, 0.04);
+  --border-glow: rgba(0, 242, 254, 0.2);
+  --shadow-premium: 0 0 50px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.05);
+
+  /* Layout & Sizing */
+  --max-w: 1240px;
+  --radius-prime: 24px;
+  --radius-sub: 14px;
+
+  /* Fluid Responsive Typography */
+  --h1: clamp(38px, 7vw, 76px);
+  --h2: clamp(28px, 4.5vw, 46px);
+  --h3: clamp(20px, 2.8vw, 28px);
+  --body: clamp(15px, 1.3vw, 18px);
+
+  /* Custom Physics Timings (Super smooth transitions) */
+  --ease-elastic: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  --ease-fluid: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ==========================================================================
+   2. GLOBAL RESETS & KINETIC BACKGROUND
+   ========================================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background-color: var(--bg); }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: var(--body);
+  color: var(--text);
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  overflow-x: hidden;
+  background: 
+    radial-gradient(800px 600px at 0% 0%, rgba(0, 242, 254, 0.05), transparent 80%),
+    radial-gradient(1000px 700px at 100% 100%, rgba(79, 172, 254, 0.05), transparent 80%),
+    var(--bg);
+}
+
+section {
+  padding: clamp(80px, 10vw, 160px) 24px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.section-title {
+  margin-bottom: clamp(50px, 7vw, 90px);
+  position: relative;
+}
+.section-title h2 {
+  font-size: var(--h2);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  background: linear-gradient(to bottom, #fff 40%, rgba(255,255,255,0.4));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.section-title p {
+  color: var(--neon-cyan);
+  font-family: monospace;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  margin-top: 8px;
+}
+
+/* Moving Aura */
+.bg-blur {
+  position: fixed;
+  width: 60vw; height: 60vw;
+  filter: blur(160px);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+.blur1 { inset: -15% auto auto -15%; background: var(--neon-cyan); animation: spinAura 30s linear infinite; }
+.blur2 { inset: auto -15% -15% auto; background: var(--neon-pink); animation: spinAura 25s linear infinite reverse; }
+
+@keyframes spinAura {
+  0% { transform: rotate(0deg) scale(1) translate(0,0); }
+  50% { transform: rotate(180deg) scale(1.2) translate(5vw, 5vh); }
+  100% { transform: rotate(360deg) scale(1) translate(0,0); }
+}
+
+/* ==========================================================================
+   3. CYBER GLOW NAV (Floating Glass Loop)
+   ========================================================================== */
+header {
+  position: sticky; top: 24px; z-index: 100;
+  width: calc(100% - 32px);
+  max-width: calc(var(--max-w) - 40px);
+  margin: 24px auto 0;
+  padding: 10px 28px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(9, 13, 22, 0.5);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border); border-radius: 100px;
+}
+header:hover { border-color: rgba(0, 242, 254, 0.2); box-shadow: 0 0 30px rgba(0, 242, 254, 0.05); }
+
+.logo {
+  font-weight: 900; font-size: 20px; letter-spacing: -0.05em;
+  background: linear-gradient(90deg, #fff, var(--neon-cyan));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+nav { display: none; gap: 6px; }
+nav a {
+  padding: 10px 20px; font-size: 14px; font-weight: 600; color: var(--text-dim);
+  border-radius: 100px; transition: all 0.3s var(--ease-fluid);
+}
+nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.03); transform: translateY(-1px); }
+
+#darkMode {
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  color: #fff; cursor: pointer; padding: 10px; border-radius: 50%;
+  transition: all 0.3s var(--ease-fluid);
+}
+#darkMode:hover { transform: scale(1.1) rotate(15deg); border-color: var(--neon-cyan); color: var(--neon-cyan); }
+
+@media (min-width: 880px) { nav { display: flex; } }
+
+/* ==========================================================================
+   4. KINETIC HERO SECTION (Typographic Mastery)
+   ========================================================================== */
+.hero {
+  display: grid; grid-template-columns: 1fr; gap: 60px; align-items: center;
+  padding-top: clamp(40px, 8vw, 120px);
+}
+
+.hero-text .tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 18px; background: rgba(0, 242, 254, 0.03);
+  border: 1px solid rgba(0, 242, 254, 0.15); border-radius: 100px;
+  font-size: 13px; font-weight: 600; color: var(--neon-cyan); text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+.hero h1 {
+  font-size: var(--h1); font-weight: 900; line-height: 0.95; letter-spacing: -0.06em; margin-bottom: 28px;
+}
+.hero h1 span {
+  background: linear-gradient(135deg, #fff 20%, var(--neon-cyan) 60%, var(--neon-purple) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: pulseGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+  0% { filter: drop-shadow(0 0 0px rgba(0,242,254,0)); }
+  100% { filter: drop-shadow(0 0 20px rgba(0,242,254,0.15)); }
+}
+
+.hero p {
+  font-size: clamp(16px, 1.6vw, 22px); color: var(--text-dim);
+  max-width: 38ch; line-height: 1.5; margin-bottom: 44px;
+}
+
+.hero .buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 60px; }
+
+/* Kinetic Buttons */
+.btn {
+  padding: 16px 36px; font-size: 16px; font-weight: 700; border-radius: 100px;
+  display: inline-flex; align-items: center; gap: 10px; border: none; cursor: pointer;
+  transition: all 0.4s var(--ease-fluid); position: relative; overflow: hidden;
+}
+.btn.primary { background: #fff; color: var(--bg); }
+.btn.primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 242, 254, 0.2);
+  background: var(--neon-cyan);
+}
+.btn.secondary { background: transparent; color: #fff; border: 1px solid var(--border); }
+.btn.secondary:hover {
+  border-color: #fff; background: rgba(255,255,255,0.03); transform: translateY(-3px);
+}
+
+/* Dynamic Bento Grid Stats */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.stat {
+  padding: 24px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sub); box-shadow: var(--shadow-premium);
+  transition: all 0.3s var(--ease-fluid);
+}
+.stat:hover {
+  background: var(--surface-hover); border-color: var(--neon-cyan);
+  transform: translateY(-4px);
+}
+.stat h3 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; color: #fff; letter-spacing: -0.04em; }
+.stat p { font-size: 13px; color: var(--text-dim); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+
+/* Holographic Image Frame */
+.hero-image {
+  position: relative; width: min(420px, 100%); aspect-ratio: 1/1.1;
+  justify-self: center; border-radius: var(--radius-prime); overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: var(--shadow-premium);
+}
+.hero-image::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(0, 242, 254, 0.2));
+  z-index: 2; pointer-events: none;
+}
+.hero-image img {
+  width: 100%; height: 100%; object-fit: cover; filter: sepia(20%) hue-rotate(160deg) saturate(120%);
+  transition: all 0.6s var(--ease-fluid);
+}
+.hero-image:hover img { transform: scale(1.06) rotate(1deg); filter: sepia(0%) saturate(100%); }
+
+@media (min-width: 992px) {
+  .hero { grid-template-columns: 1.2fr 0.8fr; gap: 80px; }
+  .stats { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ==========================================================================
+   5. BENTO BOX PORTFOLIO GRID (Highly Creative Layout)
+   ========================================================================== */
+#about .about-card {
+  padding: clamp(32px, 6vw, 70px); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius-prime);
+  box-shadow: var(--shadow-premium); font-size: clamp(18px, 2vw, 24px);
+  font-weight: 500; line-height: 1.6; color: #e2e8f0; position: relative; overflow: hidden;
+}
+#about .about-card::before {
+  content: '"'; position: absolute; right: 20px; bottom: -40px;
+  font-size: 200px; color: rgba(255,255,255,0.02); font-family: serif; font-weight: bold;
+}
+
+/* Neon Minimalist Skills */
+.skills-container { display: grid; grid-template-columns: 1fr; gap: 32px; }
+.skill { padding-bottom: 8px; }
+.skill span { font-weight: 700; font-size: 16px; display: flex; justify-content: space-between; margin-bottom: 12px; }
+.bar { width: 100%; height: 3px; background: rgba(255, 255, 255, 0.03); overflow: hidden; position: relative;}
+.progress {
+  height: 100%; background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+  width: 0; box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+@media (min-width: 720px) { .skills-container { grid-template-columns: repeat(2, 1fr); gap: 50px; } }
+
+/* Luxury Bento Card Projects */
+.projects-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.project {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-prime); padding: 36px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 320px; box-shadow: var(--shadow-premium);
+  transition: all 0.4s var(--ease-fluid); position: relative;
+}
+.project:hover {
+  border-color: rgba(0, 242, 254, 0.4);
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 30px 60px rgba(0, 242, 254, 0.08);
+}
+.project h3 { font-size: var(--h3); font-weight: 800; color: #fff; margin: 20px 0 10px; letter-spacing: -0.03em; }
+.project p { color: var(--text-dim); font-size: 16px; line-height: 1.6; margin-bottom: 28px; flex-grow: 1; }
+
+.badge {
+  align-self: flex-start; padding: 6px 14px; border-radius: 100px;
+  background: rgba(0, 242, 254, 0.05); border: 1px solid rgba(0, 242, 254, 0.15);
+  color: var(--neon-cyan); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+@media (min-width: 860px) {
+  .projects-grid { grid-template-columns: repeat(3, 1fr); }
+  /* Membuat layout bento asimetris yang super keren di desktop */
+  .projects-grid .project:nth-child(2) { grid-column: span 2; }
+}
+
+/* ==========================================================================
+   6. CYBERPUNK TIMELINE & CERTIFICATES
+   ========================================================================== */
+#experience .timeline { position: relative; display: grid; gap: 48px; }
+#experience .timeline::before {
+  content: ""; position: absolute; left: 0; top: 10px; bottom: 0; width: 2px;
+  background: linear-gradient(to bottom, var(--neon-cyan), transparent);
+}
+#experience .item { position: relative; padding-left: 36px; }
+#experience .item::before {
+  content: ""; position: absolute; left: -5px; top: 10px; width: 12px; height: 12px;
+  background: var(--bg); border: 2px solid var(--neon-cyan); border-radius: 50%;
+  box-shadow: 0 0 10px var(--neon-cyan); transition: all 0.3s;
+}
+#experience .item:hover::before { background: var(--neon-cyan); scale: 1.3; }
+#experience h4 { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+#experience span { font-size: 13px; color: var(--neon-cyan); font-family: monospace; display: block; margin-bottom: 10px; }
+
+/* Certificate Grid (Glow Frame) */
+.certificate-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.certificate-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sub); padding: 18px; box-shadow: var(--shadow-premium);
+  transition: all 0.3s ease;
+}
+.certificate-card:hover { border-color: rgba(255,255,255,0.2); transform: scale(1.02); }
+.certificate-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px; margin-bottom: 18px; }
+.certificate-card h3 { font-size: 18px; font-weight: 700; color: #fff; }
+.certificate-card p { font-size: 14px; color: var(--text-dim); margin-top: 4px; }
+
+@media (min-width: 860px) { .certificate-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ==========================================================================
+   7. TECH INFUSED CONTACT & INPUTS
+   ========================================================================== */
+.contact-wrapper { display: grid; grid-template-columns: 1fr; gap: 40px; }
+.contact-form .input-group { display: grid; gap: 8px; margin-bottom: 24px; }
+.input-group label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--neon-cyan); font-family: monospace; }
+.input-group input, .input-group textarea {
+  width: 100%; padding: 18px; background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--border); border-radius: var(--radius-sub);
+  color: #fff; font-family: inherit; font-size: 16px; outline: none;
+  transition: all 0.3s var(--ease-fluid);
+}
+.input-group input:focus, .input-group textarea:focus {
+  border-color: var(--neon-cyan); background: rgba(0, 242, 254, 0.02);
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.05);
+}
+
+@media (min-width: 860px) { .contact-wrapper { grid-template-columns: 0.8fr 1.2fr; gap: 80px; } }
+
+footer {
+  text-align: center; padding: 80px 24px; font-size: 14px; color: var(--text-dim);
+  border-top: 1px solid var(--border); font-family: monospace;
+}
+
+/* ==========================================================================
+   8. LIGHT MODE OVERRIDES (Ultra-Minimalist Neon Light Concept)
+   ========================================================================== */
+body.light {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --text: #020617;
+  --text-dim: #64748b;
+  --border: rgba(0, 0, 0, 0.06);
+  --shadow-premium: 0 10px 40px rgba(2, 6, 23, 0.03), inset 0 1px 0 rgba(255,255,255,1);
+  --neon-cyan: #0284c7; /* Lebih kontras untuk mode terang */
+  --neon-purple: #4f46e5;
+  background: 
+    radial-gradient(800px 600px at 0% 0%, rgba(2, 132, 199, 0.04), transparent 80%),
+    var(--bg);
+}
+body.light .section-title h2 { background: linear-gradient(to bottom, #020617 60%, #64748b); -webkit-background-clip: text; background-clip: text; }
+body.light header { background: rgba(255, 255, 255, 0.7); }
+body.light .btn.primary { background: #020617; color: #fff; }
+body.light .btn.primary:hover { background: var(--neon-cyan); box-shadow: 0 20px 40px rgba(2, 132, 199, 0.2); }
+body.light .stat h3, body.light #experience h4, body.light .project h3, body.light .certificate-card h3, body.light .contact-card h3 { color: #020617; }
+body.light .badge { background: rgba(2, 132, 199, 0.06); border-color: rgba(2, 132, 199, 0.15); }
+body.light .input-group input, body.light .input-group textarea { background: #fff; }
+body.light .input-group input:focus, body.light .input-group textarea:focus { background: rgba(2, 132, 199, 0.01); }
+
+/* Focus Accessibility */
+:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 4px; }
+/* ==========================================================================
+   PERSENTASE KEAHLIAN (Kreatif & Berkinerja Tinggi: 80% - 92%)
+   ========================================================================== */
+.progress {
+  height: 100%; 
+  background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+  width: 0; 
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.4);
+}
+
+/* Mengatur tingkat kemahiran secara spesifik di level expert */
+.progress.html { width: 92%; } /* HTML5 & CSS3 / Tailwind */
+.progress.css  { width: 88%; } /* JavaScript / React / Vue */
+.progress.js   { width: 82%; } /* PHP / Laravel */
+.progress.php  { width: 85%; } /* MySQL / PostgreSQL */
+/* Kontrol Navigasi Kanan */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: end;
+}
+
+/* Style untuk Dropdown Bahasa Premium */
+#langSwitch {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 100px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s var(--ease-fluid);
+}
+#langSwitch:hover {
+  border-color: var(--neon-cyan);
+}
+#langSwitch option {
+  background: var(--surface);
+  color: #fff;
+}
+
+/* Penyesuaian Light Mode untuk Dropdown Bahasa */
+body.light #langSwitch option {
+  background: #fff;
+  color: #000;
+}

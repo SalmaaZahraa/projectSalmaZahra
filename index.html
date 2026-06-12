@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salma's Portfolio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    /* ==========================================================================
+       1. CYBER LUXURY TOKENS & DESIGN SYSTEM
+       ========================================================================== */
+    :root {
+      --bg: #030508;
+      --surface: #090d16;
+      --surface-hover: #0e1524;
+      --text: #f8fafc;
+      --text-dim: #64748b;
+      
+      --neon-cyan: #00f2fe;
+      --neon-purple: #4facfe;
+      --neon-pink: #ff007f;
+      
+      --border: rgba(255, 255, 255, 0.04);
+      --shadow-premium: 0 0 50px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.05);
+
+      --max-w: 1240px;
+      --radius-prime: 24px;
+      --radius-sub: 14px;
+
+      --h1: clamp(38px, 6vw, 68px);
+      --h2: clamp(28px, 4.5vw, 42px);
+      --h3: clamp(20px, 2.8vw, 24px);
+      --body: clamp(15px, 1.3vw, 17px);
+
+      --ease-fluid: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* ==========================================================================
+       2. RESETS & KINETIC BACKGROUND
+       ========================================================================== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background-color: var(--bg); }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: var(--body);
+      color: var(--text);
+      line-height: 1.6;
+      letter-spacing: -0.02em;
+      overflow-x: hidden;
+      background: 
+        radial-gradient(800px 600px at 0% 0%, rgba(0, 242, 254, 0.05), transparent 80%),
+        radial-gradient(1000px 700px at 100% 100%, rgba(79, 172, 254, 0.05), transparent 80%),
+        var(--bg);
+      transition: background 0.3s var(--ease-fluid), color 0.3s var(--ease-fluid);
+    }
+
+    section {
+      padding: clamp(50px, 7vw, 100px) 24px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-title {
+      margin-bottom: clamp(30px, 5vw, 50px);
+    }
+    .section-title h2 {
+      font-size: var(--h2);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(to bottom, #fff 40%, rgba(255,255,255,0.4));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .section-title p {
+      color: var(--neon-cyan);
+      font-family: monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      margin-top: 6px;
+    }
+
+    /* Moving Aura Background */
+    .bg-blur {
+      position: fixed;
+      width: 60vw; height: 60vw;
+      filter: blur(160px);
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blur1 { inset: -15% auto auto -15%; background: var(--neon-cyan); animation: spinAura 30s linear infinite; }
+    .blur2 { inset: auto -15% -15% auto; background: var(--neon-pink); animation: spinAura 25s linear infinite reverse; }
+
+    @keyframes spinAura {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.15) translate(3vw, 3vh); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    /* ==========================================================================
+       3. NAVIGATION & CONTROLS
+       ========================================================================== */
+    header {
+      position: sticky; top: 24px; z-index: 100;
+      width: calc(100% - 32px);
+      max-width: calc(var(--max-w) - 40px);
+      margin: 24px auto 0;
+      padding: 10px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(9, 13, 22, 0.6);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border); border-radius: 100px;
+    }
+
+    .logo {
+      font-weight: 900; font-size: 20px; letter-spacing: -0.05em;
+      background: linear-gradient(90deg, #fff, var(--neon-cyan));
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    nav { display: none; gap: 4px; }
+    nav a {
+      padding: 8px 16px; font-size: 14px; font-weight: 600; color: var(--text-dim);
+      border-radius: 100px; transition: all 0.3s var(--ease-fluid);
+      text-decoration: none;
+    }
+    nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
+
+    .header-controls { display: flex; align-items: center; gap: 12px; }
+
+    #langSwitch {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      color: var(--text); padding: 6px 12px; border-radius: 100px;
+      font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; outline: none;
+    }
+    #langSwitch option { background: var(--surface); color: #fff; }
+
+    #darkMode {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      color: #fff; cursor: pointer; padding: 8px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px;
+    }
+
+    @media (min-width: 880px) { nav { display: flex; } }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center;
+      padding-top: clamp(10px, 3vw, 40px);
+    }
+    .hero-text .tag {
+      display: inline-flex; align-items: center; padding: 6px 16px; 
+      background: rgba(0, 242, 254, 0.03); border: 1px solid rgba(0, 242, 254, 0.15); 
+      border-radius: 100px; font-size: 13px; font-weight: 600; color: var(--neon-cyan);
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: var(--h1); font-weight: 900; line-height: 1.05; letter-spacing: -0.05em; margin-bottom: 20px; }
+    .hero h1 span {
+      background: linear-gradient(135deg, #fff 20%, var(--neon-cyan) 60%, var(--neon-purple) 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { font-size: clamp(15px, 1.4vw, 18px); color: var(--text-dim); max-width: 52ch; margin-bottom: 32px; text-align: justify; }
+    
+    .hero .buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+    .btn {
+      padding: 12px 28px; font-size: 14px; font-weight: 700; border-radius: 100px;
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none; cursor: pointer;
+      transition: all 0.3s var(--ease-fluid);
+    }
+    .btn.primary { background: #fff; color: var(--bg); border: 1px solid #fff; }
+    .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0, 242, 254, 0.2); background: var(--neon-cyan); border-color: var(--neon-cyan); }
+    .btn.secondary { background: transparent; color: #fff; border: 1px solid var(--border); }
+    .btn.secondary:hover { border-color: #fff; background: rgba(255,255,255,0.02); transform: translateY(-2px); }
+
+    /* Bento Grid Stats */
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .stat {
+      padding: 20px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sub); box-shadow: var(--shadow-premium);
+    }
+    .stat h3 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; color: #fff; letter-spacing: -0.04em; }
+    .stat p { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+    /* Profile Frame */
+    
+    .hero-image {
+      position: relative; width: min(360px, 100%); aspect-ratio: 1/1;
+      justify-self: center; border-radius: var(--radius-prime); overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: var(--shadow-premium);
+    }
+    .hero-image img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      transition: all 0.5s var(--ease-fluid); 
+    }
+    .hero-image:hover img { 
+      transform: scale(1.04); 
+    }
+
+    @media (min-width: 992px) {
+      .hero { grid-template-columns: 1.2fr 0.8fr; gap: 40px; }
+      .stats { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* ==========================================================================
+       5. SKILLS & BENTO PROJECTS
+       ========================================================================== */
+    .skills-container { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .skill { padding-bottom: 4px; }
+    .skill span { font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .bar { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.03); overflow: hidden; border-radius: 100px; }
+    .progress {
+      height: 100%; background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+      border-radius: 100px; box-shadow: 0 0 10px var(--neon-cyan);
+    }
+
+    /* Sinkronisasi progress class dengan HTML */
+    .progress.html  { width: 92%; }
+    .progress.js    { width: 88%; }
+    .progress.php   { width: 82%; }
+    .progress.mysql { width: 85%; }
+
+    @media (min-width: 720px) { .skills-container { grid-template-columns: repeat(2, 1fr); gap: 36px; } }
+
+    /* Bento Cards Projects */
+    .projects-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .project {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-prime); padding: 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 260px; box-shadow: var(--shadow-premium);
+      transition: all 0.4s var(--ease-fluid);
+    }
+    .project:hover { border-color: rgba(0, 242, 254, 0.3); transform: translateY(-4px); }
+    .project h3 { font-size: var(--h3); font-weight: 800; color: #fff; margin: 14px 0 8px; }
+    .project p { color: var(--text-dim); font-size: 14px; margin-bottom: 20px; flex-grow: 1; text-align: justify; }
+    
+    .badge {
+      align-self: flex-start; padding: 4px 12px; border-radius: 100px;
+      background: rgba(0, 242, 254, 0.05); border: 1px solid rgba(0, 242, 254, 0.15);
+      color: var(--neon-cyan); font-size: 11px; font-weight: 700; text-transform: uppercase;
+    }
+
+    @media (min-width: 860px) {
+      .projects-grid { grid-template-columns: repeat(3, 1fr); }
+      .projects-grid .project:nth-child(2) { grid-column: span 2; }
+    }
+
+    /* ==========================================================================
+       6. TIMELINE & CERTIFICATES
+       ========================================================================== */
+    .timeline { position: relative; display: grid; gap: 32px; }
+    .timeline::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--neon-cyan), transparent); }
+    .item { position: relative; padding-left: 28px; }
+    .item::before { content: ""; position: absolute; left: -5px; top: 8px; width: 12px; height: 12px; background: var(--bg); border: 2px solid var(--neon-cyan); border-radius: 50%; box-shadow: 0 0 8px var(--neon-cyan); }
+    .item h4 { font-size: 18px; font-weight: 700; color: #fff; text-transform: capitalize; }
+    .item span { font-size: 13px; color: var(--neon-cyan); font-family: monospace; display: block; margin-bottom: 6px; }
+    .item p { font-size: 14px; color: var(--text-dim); }
+
+    .certificate-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .certificate-card { 
+      background: var(--surface); border: 1px solid var(--border); 
+      border-radius: var(--radius-sub); padding: 16px; box-shadow: var(--shadow-premium);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .certificate-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; margin-bottom: 14px; }
+    .certificate-card h3 { font-size: 16px; font-weight: 700; color: #fff; flex-grow: 1; }
+    .certificate-card p { font-size: 13px; color: var(--text-dim); margin-top: 6px; }
+
+    @media (min-width: 768px) { .certificate-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .certificate-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* ==========================================================================
+       7. CONTACT & INPUTS
+       ========================================================================== */
+    .contact-wrapper { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    .contact-card h3 { font-size: 24px; color: #fff; margin-bottom: 12px; }
+    .contact-card p { color: var(--text-dim); margin-bottom: 8px; font-size: 15px; }
+    .contact-form .input-group { display: grid; gap: 6px; margin-bottom: 18px; }
+    .input-group label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--neon-cyan); font-family: monospace; }
+    .input-group input, .input-group textarea {
+      width: 100%; padding: 14px; background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border); border-radius: var(--radius-sub);
+      color: #fff; font-family: inherit; font-size: 14px; outline: none; transition: all 0.3s;
+    }
+    .input-group input:focus, .input-group textarea:focus { border-color: var(--neon-cyan); background: rgba(0, 242, 254, 0.02); }
+
+    @media (min-width: 860px) { .contact-wrapper { grid-template-columns: 0.8fr 1.2fr; gap: 50px; } }
+
+    footer { text-align: center; padding: 40px 24px; font-size: 13px; color: var(--text-dim); border-top: 1px solid var(--border); font-family: monospace; }
+
+    /* ==========================================================================
+       8. LIGHT MODE OVERRIDES
+       ========================================================================== */
+    body.light {
+      --bg: #f8fafc; --surface: #ffffff; --surface-hover: #f1f5f9; --text: #020617; --text-dim: #64748b; --border: rgba(0, 0, 0, 0.06);
+      --shadow-premium: 0 10px 40px rgba(2, 6, 23, 0.03); --neon-cyan: #0284c7; --neon-purple: #4f46e5;
+      background: radial-gradient(800px 600px at 0% 0%, rgba(2, 132, 199, 0.04), transparent 80%), var(--bg);
+    }
+    body.light .section-title h2 { background: linear-gradient(to bottom, #020617 60%, #64748b); -webkit-background-clip: text; background-clip: text; }
+    body.light header { background: rgba(255, 255, 255, 0.7); }
+    body.light .btn.primary { background: #020617; color: #fff; border-color: #020617; }
+    body.light .btn.primary:hover { background: var(--neon-cyan); border-color: var(--neon-cyan); }
+    body.light .stat h3, body.light #experience h4, body.light .project h3, body.light .certificate-card h3, body.light .contact-card h3 { color: #020617; }
+    body.light .badge { background: rgba(2, 132, 199, 0.06); color: var(--neon-cyan); }
+    body.light .input-group input, body.light .input-group textarea { background: #fff; color: #000; }
+  </style>
+</head>
+<body>
+
+  <div class="bg-blur blur1"></div>
+  <div class="bg-blur blur2"></div>
+
+  <header>
+    <div class="logo">PORTOFOLIO.</div>
+    <nav>
+      <a href="#about" data-key="nav-about">Tentang</a>
+      <a href="#projects" data-key="nav-projects">Proyek</a>
+      <a href="#experience" data-key="nav-experience">Pengalaman</a>
+      <a href="#contact" data-key="nav-contact">Kontak</a>
+    </nav>
+    <div class="header-controls">
+      <select id="langSwitch">
+        <option value="id" selected>ID</option>
+        <option value="en">EN</option>
+      </select>
+      <button id="darkMode" aria-label="Toggle Theme">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="hero">
+      <div class="hero-text">
+        <div class="tag" data-key="hero-tag">⚡ Tersedia untuk Proyek Lepasan</div>
+        <h1>Hi! I'm Salma Az Zahra <span data-key="hero-title-suffix"></span></h1>
+        <p data-key="hero-desc">"Saya seorang mahasiswa yang memiliki minat di bidang pengembangan web dan desain antarmuka. Saat ini saya terus belajar dan mengembangkan kemampuan dalam membangun website yang fungsional, menarik secara visual, serta memberikan pengalaman pengguna yang baik.".</p>
+        <div class="buttons">
+          <a href="#contact" class="btn primary" data-key="btn-primary">Hubungi Saya</a>
+          <a href="#projects" class="btn secondary" data-key="btn-secondary">Lihat Karya</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><h3>3+</h3><p data-key="stat-exp">Tahun Pengalaman</p></div>
+          <div class="stat"><h3>6+</h3><p data-key="stat-proj">Proyek Selesai</p></div>
+          <div class="stat"><h3>4+</h3><p data-key="stat-skill">Skill Utama</p></div>
+          <div class="stat"><h3>13+</h3><p data-key="stat-sertif">Sertifikat</p></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="fotoalmet.jpeg" alt="Profile">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Skills</h2>
+      <p>Expertise Level</p>
+    </div>
+    <div class="skills-container">
+      <div class="skill"><span>HTML5 <span>92%</span></span><div class="bar"><div class="progress html"></div></div></div>
+      <div class="skill"><span>JavaScript <span>88%</span></span><div class="bar"><div class="progress js"></div></div></div>
+      <div class="skill"><span>PHP <span>82%</span></span><div class="bar"><div class="progress php"></div></div></div>
+      <div class="skill"><span>MySQL <span>85%</span></span><div class="bar"><div class="progress mysql"></div></div></div>
+    </div>
+  </section>
+<section id="projects">
+    <div class="section-title">
+      <h2>Projects</h2>
+      <p>Selected Works</p>
+    </div>
+    <div class="projects-grid">
+      <!-- Proyek 1: Company Profile -->
+      <div class="project">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+          <div class="badge">E-Commerce / Web</div>
+          <i class="fas fa-building" style="font-size: 24px; color: var(--neon-cyan); opacity: 0.8;"></i>
+        </div>
+        <h3>Company Profile</h3>
+        <p>Berfungsi untuk memperkenalkan perusahaan, menampilkan informasi tentang layanan atau produk, serta membangun kredibilitas dan kepercayaan di mata calon pelanggan atau mitra bisnis.</p>
+      </div>
+
+      <!-- Proyek 2: To Do List -->
+      <div class="project">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+          <div class="badge" data-key="badge-todo">Productivity</div>
+          <i class="fas fa-tasks" style="font-size: 24px; color: #25D366; opacity: 0.8;"></i>
+        </div>
+        <h3>To Do List</h3>
+        <p>Website to-do list untuk mahasiswa berfungsi membantu mengatur, memprioritaskan, dan memantau tugas serta jadwal kuliah agar pekerjaan dapat diselesaikan tepat waktu dan lebih terorganisir.</p>
+      </div>
+
+      <!-- Proyek 3: Landing Page -->
+      <div class="project">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+          <div class="badge">Web Design</div>
+          <i class="fas fa-laptop-code" style="font-size: 24px; color: var(--neon-purple); opacity: 0.8;"></i>
+        </div>
+        <h3>Landing Page</h3>
+        <p>Berfungsi untuk menarik perhatian pengunjung, menyampaikan informasi secara jelas, dan mendorong mereka melakukan tindakan tertentu seperti mendaftar, membeli produk, atau menghubungi penyedia layanan.</p>
+      </div>
+
+      <!-- Proyek 4: Kuis Online -->
+      <div class="project">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+          <div class="badge" data-key="badge-quiz">E-Learning</div>
+          <i class="fas fa-lightbulb" style="font-size: 24px; color: #fccc63; opacity: 0.8;"></i>
+        </div>
+        <h3>Kuis Online Sederhana</h3>
+        <p>Berfungsi untuk menguji, melatih, dan meningkatkan kemampuan berpikir logis, analitis, serta pemecahan masalah pengguna melalui berbagai soal penalaran yang interaktif.</p>
+      </div>
+    </div>
+  </section>
+  
+  <section id="experience">
+    <div class="section-title">
+      <h2>Experience</h2>
+      <p>Professional Journey</p>
+    </div>
+    <div class="timeline">
+      <div class="item">
+  <span>2026</span>
+  <h4>Guru dan Pengasuh</h4>
+  <p>mengabdi di Pondok Pesantren Al-Ihsan Baron Bogor.</p>
+</div>
+
+<div class="item">
+  <span>2025</span>
+  <h4>Pengabdian Masyarakat</h4>
+  <p>Program Dakwah dan Pengabdian ke Masyarakat selama 10 hari di Kp. Karag, Desa. Nayagati, Kec. Leuwidamar, Kab. Lebak, Prov. Banten.</p>
+</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Certificates</h2>
+      <p>Verified Credentials</p>
+    </div>
+    <div class="certificate-grid">
+      <div class="certificate-card">
+        <img src="sertif.hafalan.jpeg" alt="Cert">
+        <h3>Tahfidz Al Qur'an</h3>
+        <p>2025</p>
+      </div>
+      <div class="certificate-card">
+        <img src="sertif.akademik.jpeg" alt="Cert">
+        <h3>Peserta Lomba Sains Tingkat Nasional</h3>
+        <p>2025</p>
+      </div>
+      <div class="certificate-card">
+        <img src="sert.ogt.jpeg" alt="Cert">
+        <h3>Organisasi Santri</h3>
+        <p>2023-2024</p>
+      </div>
+      <div class="certificate-card">
+        <img src="panitiaworkshop.jpeg" alt="Cert">
+        <h3>Panitia Workshop Teknologi</h3>
+        <p>2025</p>
+      </div>
+      <div class="certificate-card">
+        <img src="pesertatablighakbar.jpeg" alt="Cert">
+        <h3>Peserta Tabligh Akbar</h3>
+        <p>Issued by Cyber Systems Group</p>
+      </div>
+      <div class="certificate-card">
+        <img src="Salma Az Zahra_sanra.png" alt="Cert">
+        <h3>Peserta Pesantren Ramadhan</h3>
+        <p>2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <h2>Contact</h2>
+      <p>Let's Build Something Great</p>
+    </div>
+    <div class="contact-wrapper">
+      <!-- Bagian Info Kontak dengan Logo/Ikon -->
+      <div class="contact-card">
+  <h3>Connect.</h3>
+  <p style="color: var(--text-dim); margin-bottom: 24px;">Silakan hubungi saya melalui platform di bawah ini:</p>
+  
+  <div class="contact-links" style="display: flex; flex-direction: column; gap: 18px;">
+    <a href="https://wa.me/6288211851789" target="_blank" style="display: flex; align-items: center; gap: 14px; color: var(--text); text-decoration: none; font-size: 15px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+      <i class="fab fa-whatsapp" style="font-size: 22px; color: #25D366; width: 28px; text-align: center;"></i>
+      <span>WhatsApp: 088211851789</span>
+    </a>
+
+    <a href="mailto:salmazahra1908@gmail.com" style="display: flex; align-items: center; gap: 14px; color: var(--text); text-decoration: none; font-size: 15px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+      <i class="fas fa-envelope" style="font-size: 19px; color: #ea4335; width: 28px; text-align: center;"></i>
+      <span>Email: salmazahra1908@gmail.com</span>
+    </a>
+
+    <a href="https://instagram.com/sazhraz_" target="_blank" style="display: flex; align-items: center; gap: 14px; color: var(--text); text-decoration: none; font-size: 15px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+      <i class="fab fa-instagram" style="font-size: 22px; width: 28px; text-align: center; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+      <span>Instagram: @sazhraz_</span>
+    </a>
+
+    <a href="https://maps.google.com/?q=Bogor,Indonesia" target="_blank" style="display: flex; align-items: center; gap: 14px; color: var(--text); text-decoration: none; font-size: 15px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+      <i class="fas fa-map-marker-alt" style="font-size: 19px; color: #4285F4; width: 28px; text-align: center;"></i>
+      <span>Location: Bogor, Indonesia</span>
+    </a>
+  </div>
+</div>
+
+      <!-- Form Pesan -->
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Pesan Terkirim!');">
+        <div class="input-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" required placeholder="Your Name">
+        </div>
+        <div class="input-group">
+          <label for="msg">Message</label>
+          <textarea id="msg" rows="5" required placeholder="Your Message"></textarea>
+        </div>
+        <button type="submit" class="btn primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+  <footer>
+    <p>&copy; 2026 Crafted with pure precision code.</p>
+  </footer>
+
+  <script>
+  // 1. DATABASE BAHASA (Sudah diperbaiki strukturnya agar valid)
+  const langData = {
+    id: {
+      "nav-about": "Tentang", 
+      "nav-projects": "Proyek", 
+      "nav-experience": "Pengalaman", 
+      "nav-contact": "Kontak",
+      "hero-tag": "⚡ Tersedia untuk Proyek Lepasan",
+      "hero-title-suffix": "",
+      "hero-desc": "Saya seorang mahasiswa yang memiliki minat di bidang pengembangan web dan desain antarmuka. Saat ini saya terus belajar dan mengembangkan kemampuan dalam membangun website yang fungsional, menarik secara visual, serta memberikan pengalaman pengguna yang baik.",
+      "btn-primary": "Hubungi Saya", 
+      "btn-secondary": "Lihat Karya",
+      "stat-exp": "Tahun Pengalaman", 
+      "stat-proj": "Proyek Selesai", 
+      "stat-skill": "Skill Utama", 
+      "stat-sertif": "Sertifikat",
+      "badge-todo": "Produktivitas", 
+      "badge-quiz": "Pembelajaran Elektronik"
+    },
+    en: {
+      "nav-about": "About", 
+      "nav-projects": "Projects", 
+      "nav-experience": "Experience", 
+      "nav-contact": "Contact",
+      "hero-tag": "⚡ Available for Freelance Projects",
+      "hero-title-suffix": "<span>Premium</span>",
+      "hero-desc": "I am a college student passionate about web development and interface design. Dedicated to learning and refining skills to build visually elegant, highly functional websites that deliver outstanding user experiences.",
+      "btn-primary": "Get In Touch", 
+      "btn-secondary": "View Works",
+      "stat-exp": "Years Experience", 
+      "stat-proj": "Projects Completed", 
+      "stat-skill": "Core Skills", 
+      "stat-sertif": "Certificates",
+      "badge-todo": "Productivity", 
+      "badge-quiz": "E-Learning"
+    }
+  };
+
+  // 2. DEKLARASI ELEMEN DOM
+  const langSwitch  = document.getElementById('langSwitch');
+  const darkModeBtn = document.getElementById('darkMode');
+  const themeIcon   = darkModeBtn?.querySelector('.theme-icon');
+
+  // 3. FUNGSI UNTUK MENERAPKAN BAHASA
+  const applyLanguage = (lang) => {
+    const translations = langData[lang];
+    if (!translations) return;
+
+    document.querySelectorAll('[data-key]').forEach(element => {
+      const key = element.getAttribute('data-key');
+      const textValue = translations[key];
+      
+      if (textValue !== undefined) {
+        // Cek jika teks mengandung HTML atau simbol khusus seperti kilat
+        const hasHTML = /<[a-z][\s\S]*>/i.test(textValue) || textValue.includes('⚡');
+        if (hasHTML) { 
+          element.innerHTML = textValue; 
+        } else { 
+          element.textContent = textValue; 
+        }
+      }
+    });
+    localStorage.setItem('selectedLang', lang);
+  };
+
+  // 4. FUNGSI UNTUK MENGUBAH TEMA (DARK/LIGHT MODE)
+  const toggleTheme = () => {
+    const isLight = document.body.classList.toggle('light');
+    if (themeIcon) { 
+      themeIcon.textContent = isLight ? "☀️" : "🌙"; 
+    }
+    localStorage.setItem('selectedTheme', isLight ? 'light' : 'dark');
+  };
+
+  // 5. EVENT LISTENERS (Aksi Klik dan Ganti Opsi)
+  langSwitch?.addEventListener('change', (e) => applyLanguage(e.target.value));
+  darkModeBtn?.addEventListener('click', toggleTheme);
+
+  // 6. MENJALANKAN SCRIPT SAAT HALAMAN SELESAI DIMUAT
+  document.addEventListener('DOMContentLoaded', () => {
+    // Memulihkan setelan bahasa yang tersimpan sebelumnya
+    const savedLang = localStorage.getItem('selectedLang') || 'id';
+    if (langSwitch) langSwitch.value = savedLang;
+    applyLanguage(savedLang);
+
+    // Memulihkan setelan tema yang tersimpan sebelumnya
+    const savedTheme = localStorage.getItem('selectedTheme');
+    if (savedTheme === 'light') {
+      document.body.classList.add('light');
+      if (themeIcon) themeIcon.textContent = "☀️";
+    }
+  });
+</script>
+</body>
+</html>
